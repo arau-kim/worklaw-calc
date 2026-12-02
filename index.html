@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>월급계산소 | 주휴수당·퇴직금·실업급여 계산기</title><meta name="description" content="주휴수당, 퇴직금, 실업급여를 질문 몇 개로 계산해 보세요. 2026·2027 최저임금과 구직급여 상·하한액 기준이에요."><link rel="canonical" href="https://arau-kim.github.io/worklaw-calc/index.html">
+<meta property="og:title" content="월급계산소 | 주휴수당·퇴직금·실업급여 계산기"><meta property="og:description" content="주휴수당, 퇴직금, 실업급여를 질문 몇 개로 계산해 보세요. 2026·2027 최저임금과 구직급여 상·하한액 기준이에요."><meta property="og:type" content="website"><meta property="og:url" content="https://arau-kim.github.io/worklaw-calc/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;600;800&display=swap"><style>
+:root{--bg:#eef1f6;--card:#fff;--fg:#14213d;--mute:#56627a;--line:#d5dbe7;--accent:#1f4fd8;--on:#fff;--soft:#e4eaf8;--warn:#8a4300;--warnbg:#fff1e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2e;--fg:#e8edf8;--mute:#a3aec6;--line:#2c3550;--accent:#8fb0ff;--on:#0b1430;--soft:#1e2842;--warn:#f0b466;--warnbg:#3a2a12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2e;--fg:#e8edf8;--mute:#a3aec6;--line:#2c3550;--accent:#8fb0ff;--on:#0b1430;--soft:#1e2842;--warn:#f0b466;--warnbg:#3a2a12;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;margin:0}
+.wrap{max-width:42rem;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding-block:16px 8px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--fg);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{color:var(--mute);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;font-weight:600}
+nav a:hover,nav a[aria-current="page"]{color:var(--fg);border-color:var(--accent)}
+main{padding-block:12px 40px}h1{font-size:1.75rem;line-height:1.3;margin:12px 0 4px;text-wrap:balance}h2{font-size:1.2rem;margin:28px 0 6px}h3{font-size:1rem;margin:16px 0 2px}
+p{margin:6px 0}.mute{color:var(--mute);font-size:.9rem}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 16px 14px;margin-top:14px}
+.f{margin-top:12px}.f label,.lab{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+input[type=text],input[type=number],input[type=date],select{font:inherit;box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid3 input{min-width:0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.95rem}.chk input{margin-top:6px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stmt{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px;padding:4px 16px;margin-top:14px}
+.stmt .t{font-size:.8rem;letter-spacing:.08em;color:var(--mute);padding:8px 0 2px;margin:0}
+.r{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--line)}
+.r span{color:var(--mute);font-size:.95rem}.r b{text-align:right;font-weight:600}
+.r.total{border-bottom:0;padding-block:12px}.r.total span{color:var(--fg);font-weight:700}.r.total b{font-size:1.5rem;color:var(--accent);font-weight:700}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:10px 12px;margin-top:12px;font-weight:600;font-size:.95rem}
+.tw{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:10px;margin-top:16px}
+.cards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;text-decoration:none;color:var(--fg)}
+.cards a b{display:block;font-size:1.05rem}.cards a span{color:var(--mute);font-size:.9rem}.cards a:hover{border-color:var(--accent)}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);padding-block:18px 36px;color:var(--mute);font-size:.88rem}
+footer .wrap>p{margin:4px 0}.ad{margin-top:18px;min-height:90px}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="index.html">월급계산소</a><nav aria-label="주요 메뉴"><a href="index.html" aria-current="page">홈</a><a href="juhyu.html">주휴수당</a><a href="tuijik.html">퇴직금</a><a href="silup.html">실업급여</a></nav></div></header>
+<main class="wrap"><h1>월급계산소</h1><p>주휴수당, 퇴직금, 실업급여를 입력 몇 개로 계산해 보세요.</p><div class="cards"><a href="juhyu.html"><b>주휴수당 계산기</b><span>시급·주 근로시간으로 주휴수당과 월급 환산액을 계산해요.</span></a><a href="tuijik.html"><b>퇴직금 계산기</b><span>입사일과 최근 3개월 급여로 예상 퇴직금을 계산해요.</span></a><a href="silup.html"><b>실업급여 계산기</b><span>평균임금과 가입기간으로 구직급여 예상액을 계산해요.</span></a></div>
+<h2>이번에 쓰는 기준 숫자</h2><div class="tw"><table><thead><tr><th>항목</th><th>2026년</th><th>2027년</th></tr></thead><tbody>
+<tr><td>최저임금 (시간급)</td><td class="num">10,320원</td><td class="num">10,700원</td></tr>
+<tr><td>월 환산액 (209시간)</td><td class="num">2,156,880원</td><td class="num">2,236,300원</td></tr>
+<tr><td>구직급여 1일 하한</td><td class="num">66,048원</td><td>확정 후 반영</td></tr>
+<tr><td>구직급여 1일 상한</td><td class="num">68,100원</td><td>확정 후 반영</td></tr></tbody></table></div>
+<p class="mute">2027년 최저임금은 2027년 1월 1일 이후 근무분부터 적용돼요.</p></main><footer><div class="wrap"><p>이 사이트의 계산은 참고용이며 법적 효력이 없어요. 실제 금액은 사업장 규정, 급여 항목, 고용센터와 노동청의 판단에 따라 달라질 수 있어요. 입력한 금액은 서버로 전송되지 않고 이 기기 안에서만 계산돼요.</p><p>기준일 2026-12-02 · <a href="about.html">소개·개인정보</a></p></div></footer></body></html>

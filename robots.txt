@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arau-kim.github.io/worklaw-calc/sitemap.xml
